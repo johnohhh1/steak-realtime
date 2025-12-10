@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>S.T.E.A.K. Voice Notes Assistant</title>
+  <style>
+    body { font-family: Arial; padding: 40px; background: #222; color: #fff; }
+    button { padding: 20px; font-size: 20px; }
+    #log { margin-top: 20px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+
+<h1>S.T.E.A.K. NOTES – Voice Assistant</h1>
+<button id="startBtn">🎤 Start Voice Assistant</button>
+
+<div id="log"></div>
+
+<script type="module">
+import OpenAI from "https://cdn.jsdelivr.net/npm/openai@4.23.0/dist/openai.browser.mjs";
+
+const client = new OpenAI({
+  apiKey: "$[OPENAI_API_KEY]",
+  dangerouslyAllowBrowser: true
+});
+
+let connection;
+let stage = 0;
+let collected = {
+  sales: "",
+  team: "",
+  execution: "",
+  actions: "",
+  events: ""
+};
+
+function speak(text) {
+  connection.send({
+    type: "response.create",
+    response: {
+      modalities: ["audio"],
+      instructions: text
+    }
+  });
+}
+
+document.getElementById("startBtn").onclick = async () => {
+  connection = await client.realtime.connect({
+    model: "gpt-4o-realtime-preview-2024-12-17"
+  });
+
+  connection.addEventListener("open", () => {
+    connection.send({ type: "session.update", session: { modalities: ["audio"], instructions:
+`
+You are the S.T.E.A.K. NOTES voice assistant for Chili’s.
+Guide the manager through the 5 sections:
+
+1. Sales & Stats
+2. Team & Talent
+3. Execution
+4. Actions Taken
+5. Key Events
+
+Ask one question at a time, wait for their voice response, then continue.
+
+When all responses are collected, generate a finished GM-style shift note.
+`
+    }});
+
+    speak("Let's cook today's S.T.E.A.K. Notes. First: What were your Sales and Stats?");
+  });
+
+  connection.addEventListener("response.message", (msg) => {
+    if (!msg.delta?.text) return;
+
+    const response = msg.delta.text;
+    console.log("User said:", response);
+
+    // Capture voice input stage-by-stage
+    if (stage === 0) {
+      collected.sales = response;
+      stage++;
+      speak("Thanks. Now tell me about Team and Talent today.");
+    } else if (stage === 1) {
+      collected.team = response;
+      stage++;
+      speak("Got it. Tell me about Execution — food quality, ticket times, equipment, and flow.");
+    } else if (stage === 2) {
+      collected.execution = response;
+      stage++;
+      speak("Okay. What Actions did you take today as MOD?");
+    } else if (stage === 3) {
+      collected.actions = response;
+      stage++;
+      speak("Last section. Any Key Events today?");
+    } else if (stage === 4) {
+      collected.events = response;
+      stage++;
+
+      // Build final notes
+      const finalNotes = `
+Shift Notes – ${new Date().toLocaleDateString()}
+S.T.E.A.K. NOTES Format
+
+Sales & Stats:
+${collected.sales}
+
+Team & Talent:
+${collected.team}
+
+Execution:
+${collected.execution}
+
+Actions Taken:
+${collected.actions}
+
+Key Events:
+${collected.events}
+`;
+
+      document.getElementById("log").innerText = finalNotes;
+      speak("Your shift notes are complete. They are ready to copy into HotSchedules or Oracle.");
+    }
+  });
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "steak-realtime-assistant",
+  "version": "1.0.0",
+  "description": "STEAK Realtime Voice Notes Assistant for Chili's shift documentation",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": ["voice", "realtime", "shift-notes", "openai"],
+  "author": "John & Jason - Chili's #605",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEAK Assistant - Shift Notes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🥩 STEAK Assistant</h1>
+            <p class="subtitle">Voice-Guided Shift Notes</p>
+        </header>
+
+        <div class="status-card">
+            <div class="status-indicator" id="statusIndicator">
+                <div class="status-dot"></div>
+                <span id="statusText">Ready to start</span>
+            </div>
+            <div class="current-question" id="currentQuestion">
+                Press "Start Assistant" to begin
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-labels">
+                <span class="progress-step" id="step1">Sales</span>
+                <span class="progress-step" id="step2">Team</span>
+                <span class="progress-step" id="step3">Execution</span>
+                <span class="progress-step" id="step4">Actions</span>
+                <span class="progress-step" id="step5">Events</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" id="startBtn">
+                <span class="btn-icon">🎤</span>
+                Start Assistant
+            </button>
+            <button class="btn btn-danger" id="stopBtn" style="display: none;">
+                <span class="btn-icon">⏹</span>
+                Stop
+            </button>
+        </div>
+
+        <div class="transcript-section" id="transcriptSection" style="display: none;">
+            <h3>Live Transcript</h3>
+            <div class="transcript-box" id="transcriptBox"></div>
+        </div>
+
+        <div class="notes-section" id="notesSection" style="display: none;">
+            <h3>Shift Notes - <span id="noteDate"></span></h3>
+            <div class="notes-output" id="notesOutput"></div>
+            <button class="btn btn-secondary" id="copyBtn">
+                <span class="btn-icon">📋</span>
+                Copy to Clipboard
+            </button>
+            <button class="btn btn-primary" id="newSessionBtn">
+                <span class="btn-icon">🔄</span>
+                Start New Session
+            </button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
